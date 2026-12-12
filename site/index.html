@@ -105,7 +105,8 @@ nav a:hover{color:var(--accent)}
 .card{height:290px;perspective:1600px;outline:none;cursor:pointer}
 @media(min-width:640px){.card{height:200px}}
 .card .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
-.card:hover .in,.card.on .in{transform:rotateY(180deg)}
+.card.on .in{transform:rotateY(180deg)}
+@media(hover:hover) and (pointer:fine){.card:hover .in{transform:rotateY(180deg)}}
 .face{position:absolute;inset:0;border-radius:6px;border:1px solid var(--border);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px}
 .front{background:var(--bg);display:flex;flex-direction:column;justify-content:space-between}
 .front h4{font-size:22px}
@@ -307,13 +308,13 @@ nav{flex-wrap:wrap;row-gap:6px}
       <li class="res reveal">
         <span class="bar" style="background:var(--ochre)"></span>
         <div class="big">~1<small>day / week</small></div>
-        <h4>Reclaimed by one agent</h4>
-        <p>A weekly agent that screens national, EU and cascade funding calls against our eligibility criteria. Some weeks it saves more.</p>
+        <h4>Freed up by an AI agent</h4>
+        <p>Screening national, EU and cascade funding calls used to be manual. A weekly agent now does it against our eligibility criteria, and that time goes to other work.</p>
       </li>
       <li class="res reveal">
         <span class="bar" style="background:var(--sage)"></span>
-        <div class="big">5<small>functions</small></div>
-        <h4>Run in parallel since 2021</h4>
+        <div class="big">5<small>areas</small></div>
+        <h4>Owned in parallel since 2021</h4>
         <p>General Operations, HR, Finance &amp; Tax, Legal and Funding, owned by one person and connected by shared processes.</p>
       </li>
     </ul>
@@ -388,7 +389,7 @@ nav{flex-wrap:wrap;row-gap:6px}
   <div class="wrap">
     <p class="label">Selected work</p>
     <h3 class="h3">Things I've built.</h3>
-    <p class="lead" style="margin-bottom:44px">Three systems my team uses every week, and four toolkits I've packaged so the method works outside my company. Open a card to see the case study.</p>
+    <p class="lead" style="margin-bottom:44px">Three systems my team uses every week, and four toolkits I've packaged so the method works outside my company.</p>
 
     <div class="group">
       <div class="gk"><h4>Running at work</h4><span>Built and maintained by me</span></div>
@@ -579,9 +580,10 @@ nav{flex-wrap:wrap;row-gap:6px}
       els.forEach(function(e){io.observe(e)});
     }
     document.querySelectorAll('.card').forEach(function(c){
-      c.addEventListener('click',function(){c.classList.toggle('on')});
+      c.addEventListener('click',function(e){e.stopPropagation();var was=c.classList.contains('on');document.querySelectorAll('.card.on').forEach(function(o){o.classList.remove('on')});if(!was)c.classList.add('on');});
       c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on')}});
     });
+    document.addEventListener('click',function(){document.querySelectorAll('.card.on').forEach(function(o){o.classList.remove('on')})});
   }catch(e){document.querySelectorAll('.reveal').forEach(function(x){x.classList.add('in-view')})}
 })();
 </script>
