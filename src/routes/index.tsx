@@ -105,7 +105,7 @@ const projects = [
     title: "Contract Review Skill — MSA · NDA · DPA",
     href: "https://github.com/AdrianeGomesRodrigues/contract-review-pt",
     description:
-      "A portfolio project: a Claude skill that reviews commercial contracts against Portuguese law and EU regulation, flags red flags and suggests plain-language fixes for MSAs, NDAs and DPAs. Tested on worked examples.",
+      "A portfolio project: a Claude skill that reviews commercial contracts against Portuguese law and EU regulation, highlights red flags and suggests plain-language fixes for MSAs, NDAs and DPAs. Tested on worked examples.",
     tags: ["Legal Ops", "Portuguese & EU Law", "AI Automation"],
   },
 ];
